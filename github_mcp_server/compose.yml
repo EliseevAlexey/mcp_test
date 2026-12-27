@@ -5,16 +5,12 @@ services:
       dockerfile: ./github_mcp_server/Dockerfile
       args:
         MCP_VERSION: main
-
     image: github-mcp-server:local
-
     environment:
       GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN}"
-
     ports:
       - "127.0.0.1:6274:6274"
       - "127.0.0.1:6277:6277"
-
     init: true
     restart: unless-stopped
     command:
@@ -24,3 +20,26 @@ services:
       - stdio
       - --toolsets
       - repos,issues,pull_requests
+
+  mongodb-mcp-server:
+    build:
+      context: ..
+      dockerfile: ./mongodb_mcp_server/Dockerfile
+    image: mongodb-mcp-server:local
+    environment:
+      MDB_MCP_CONNECTION_STRING: "${MDB_MCP_CONNECTION_STRING}"
+      MDB_MCP_READ_ONLY: "true"
+    ports:
+      - "127.0.0.1:6284:6274"
+      - "127.0.0.1:6287:6277"
+    init: true
+    restart: unless-stopped
+    command:
+      - -e
+      - "MDB_MCP_CONNECTION_STRING=${MDB_MCP_CONNECTION_STRING}"
+      - -e
+      - "MDB_MCP_READ_ONLY=true"
+      - npx
+      - -y
+      - mongodb-mcp-server
+      - --readOnly
