@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build \
     ./cmd/github-mcp-server
 
 
-# Runtime: Inspector + GitHub MCP
+# Runtime: MCP Inspector + GitHub MCP Server
 FROM node:22-alpine
 
 RUN apk add --no-cache ca-certificates
@@ -32,12 +32,6 @@ COPY --from=builder /github-mcp-server \
 
 ENV HOST=0.0.0.0
 ENV DANGEROUSLY_BIND_ALL_INTERFACES=true
+ENV MCP_AUTO_OPEN_ENABLED=false
 
 ENTRYPOINT ["mcp-inspector"]
-
-CMD [
-    "/usr/local/bin/github-mcp-server",
-    "stdio",
-    "--toolsets",
-    "repos,issues,pull_requests"
-]

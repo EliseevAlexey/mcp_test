@@ -9,8 +9,18 @@ services:
     image: github-mcp-server:local
 
     environment:
-      GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_PERSONAL_ACCESS_TOKEN}
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN}"
 
     ports:
       - "127.0.0.1:6274:6274"
       - "127.0.0.1:6277:6277"
+
+    init: true
+    restart: unless-stopped
+    command:
+      - -e
+      - "GITHUB_PERSONAL_ACCESS_TOKEN=${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      - /usr/local/bin/github-mcp-server
+      - stdio
+      - --toolsets
+      - repos,issues,pull_requests

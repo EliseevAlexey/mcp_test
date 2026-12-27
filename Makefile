@@ -1,18 +1,18 @@
-COMPOSE = docker compose \
-	--project-directory . \
-	-f ./github_mcp_server/compose.yml \
-	--env-file ./github_mcp_server/.env
+PROJECT_DIR := $(CURDIR)
 
+COMPOSE = docker compose \
+	--project-directory $(PROJECT_DIR) \
+	-f $(PROJECT_DIR)/github_mcp_server/compose.yml \
+	--env-file $(PROJECT_DIR)/github_mcp_server/.env
+
+up: down
+	@$(COMPOSE) up --build
 
 down:
 	@$(COMPOSE) down
 
 reset:
 	@$(COMPOSE) down -v
-
-up: down
-	@$(COMPOSE) up --build
-
 
 # OTHER
 llm_context:
